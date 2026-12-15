@@ -1,0 +1,44 @@
+
+$ python -m repro.table1 --runs 5 --out repro/results/2026-12-15-wsl
+Sequential door   simplify=False time=0.0189  checks=5  nodes=94  steps valid=3/3
+Sequential door   simplify=True  time=0.2379  checks=170  nodes=86  steps valid=3/3
+Alternative door  simplify=False time=0.0121  checks=2  nodes=114  steps valid=2/2
+Alternative door  simplify=True  time=0.0797  checks=94  nodes=61  steps valid=2/2
+Travel            simplify=False time=0.0647  checks=3  nodes=714  steps valid=3/3
+Travel            simplify=True  time=1.9815  checks=927  nodes=541  steps valid=3/3
+wrote repro/results/2026-12-15-wsl/table1.json and repro/results/2026-12-15-wsl/table1.csv
+
+$ python -m repro.door_checks --out repro/results/2026-12-15-wsl
+Sequential door   simplify=False 20/20 passed
+Alternative door  simplify=False 8/8 passed
+Sequential door   simplify=True  20/20 passed
+Alternative door  simplify=True  8/8 passed
+total: 56/56 passed; LL cross-check agrees on 56/56
+wrote repro/results/2026-12-15-wsl/door_checks.json and repro/results/2026-12-15-wsl/door_checks.csv
+
+$ python -m repro.diagnostics --out repro/results/2026-12-15-wsl
+nonmarkov_chain.yaml         exit=1 (expected 1)  ok
+travel_nondet_chain.yaml     exit=1 (expected 1)  ok
+handle_chain_rejected.yaml   exit=1 (expected 1)  ok
+handle_chain.yaml            exit=0 (expected 0)  ok
+wrote repro/results/2026-12-15-wsl/diagnostics.json
+
+$ python -m repro.scalability --runs 5 --out repro/results/2026-12-15-wsl
+independent      32  actions=64 fluents=96  time=0.7171  over limit=0/5  checks=67
+independent      64  actions=128 fluents=192  time=2.5022  over limit=0/5  checks=131
+interdependent   32  actions=64 fluents=96  time=1.1071  over limit=0/5  checks=129
+blocks            1  actions=2 fluents=3  time=0.0009  over limit=0/5  checks=0
+blocks            2  actions=2 fluents=3  time=0.0021  over limit=0/5  checks=0
+blocks            3  actions=2 fluents=3  time=0.005  over limit=0/5  checks=0
+blocks            4  actions=2 fluents=3  time=0.0145  over limit=0/5  checks=0
+blocks            5  actions=2 fluents=3  time=0.0384  over limit=0/5  checks=0
+blocks            6  actions=2 fluents=3  time=0.0976  over limit=0/5  checks=0
+blocks            7  actions=2 fluents=3  time=0.2488  over limit=0/5  checks=0
+blocks            8  actions=2 fluents=3  time=0.6457  over limit=0/5  checks=0
+blocks            9  actions=2 fluents=3  time=1.9142  over limit=0/5  checks=0
+blocks           10  actions=2 fluents=3  time=5.9345  over limit=0/5  checks=0
+blocks           11  actions=None fluents=None  time=>limit  over limit=5/5  checks=None
+wrote repro/results/2026-12-15-wsl/scalability.json and repro/results/2026-12-15-wsl/scalability.csv
+
+wrote repro/results/2026-12-15-wsl/summary.md
+exit=0

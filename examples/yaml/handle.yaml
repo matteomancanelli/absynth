@@ -1,0 +1,37 @@
+# A door with two opening methods (AAAI 2027, section "Implementation").
+#
+# openLatch and openHandle both require an unbroken door and both open it, but
+# only openHandle sets HandleUsed. The two methods are therefore distinguishable
+# as long as HandleUsed is tracked: handle_chain_rejected.yaml fails to suppress
+# the choice of method, and handle_chain.yaml succeeds after dropping HandleUsed.
+#
+#   absynth show examples/yaml/handle.yaml
+
+theory: D_handle
+sorts: [Object]
+
+constants:
+  - { name: door1, sort: Object }
+
+actions:
+  - { name: openLatch,  params: [x] }
+  - { name: openHandle, params: [x] }
+
+fluents:
+  - { name: Open,       params: [x] }
+  - { name: Broken,     params: [x] }
+  - { name: HandleUsed, params: [x] }
+
+preconditions:
+  openLatch:  "~Broken(x)"
+  openHandle: "~Broken(x)"
+
+effects:
+  - { action: openLatch,  fluent: "Open(x)" }
+  - { action: openHandle, fluent: "Open(x)" }
+  - { action: openHandle, fluent: "HandleUsed(x)" }
+
+initial:
+  - "~Open(door1)"
+  - "~Broken(door1)"
+  - "~HandleUsed(door1)"

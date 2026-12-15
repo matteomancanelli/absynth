@@ -1,0 +1,25 @@
+# Suppressing the choice of opening method fails while HandleUsed is tracked.
+#
+#   1. ndpabs:          open(x) = openLatch(x) | openHandle(x), determinized into
+#                       if z1 = 0 then openLatch(x) else openHandle(x) endif
+#   2. suppress_params: rejected; the effect on HandleUsed depends on z1
+#
+# `absynth run` exits with status 1 and the countermodel exposes the effect on
+# HandleUsed. handle_chain.yaml is the revised chain.
+#
+#   absynth run examples/yaml/handle_chain_rejected.yaml
+
+theory: handle.yaml
+
+steps:
+  - op: ndpabs
+    name: D_handle_det
+    mapping:
+      actions:
+        "open(x)": "openLatch(x) | openHandle(x)"
+    new_actions: [open]
+    dropped_actions: [openLatch, openHandle]
+
+  - op: suppress_params
+    name: D_handle_hl
+    action: open

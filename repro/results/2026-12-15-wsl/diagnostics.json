@@ -1,0 +1,34 @@
+[
+  {
+    "chain": "nonmarkov_chain.yaml",
+    "command": "absynth run examples/yaml/nonmarkov_chain.yaml",
+    "exit_status": 1,
+    "expected_exit_status": 1,
+    "expected_text": "Markovian (one-step check): NO",
+    "as_expected": true
+  },
+  {
+    "chain": "travel_nondet_chain.yaml",
+    "command": "absynth run examples/yaml/travel_nondet_chain.yaml",
+    "exit_status": 1,
+    "expected_exit_status": 1,
+    "expected_text": "ParamDependenceError: the effect on Available",
+    "as_expected": true
+  },
+  {
+    "chain": "handle_chain_rejected.yaml",
+    "command": "absynth run examples/yaml/handle_chain_rejected.yaml",
+    "exit_status": 1,
+    "expected_exit_status": 1,
+    "expected_text": "ParamDependenceError: the effect on HandleUsed",
+    "as_expected": true
+  },
+  {
+    "chain": "handle_chain.yaml",
+    "command": "absynth run examples/yaml/handle_chain.yaml",
+    "exit_status": 0,
+    "expected_exit_status": 0,
+    "expected_text": "parameter independence: yes",
+    "as_expected": true
+  }
+]

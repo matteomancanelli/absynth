@@ -1,0 +1,31 @@
+# The running "door" example BAT (unlock / push; HasKey, Unlocked, Open).
+# Formulas are written situation-suppressed; the loader restores the situation
+# (preconditions/effects at s, initial axioms at S0) and derives the SSAs.
+#
+#   absynth show examples/yaml/door.yaml
+
+theory: door
+sorts: [Object]
+
+constants:
+  - { name: door1, sort: Object }
+
+actions:
+  - { name: unlock, params: [x] }
+  - { name: push,   params: [x] }
+
+fluents:
+  - { name: HasKey,   params: [x] }
+  - { name: Unlocked, params: [x] }
+  - { name: Open,     params: [x] }
+
+preconditions:
+  unlock: "HasKey(x)"
+  push:   "Unlocked(x)"
+
+effects:
+  - { action: unlock, fluent: "Unlocked(x)" }
+  - { action: push,   fluent: "Open(x)" }
+
+initial:
+  - "HasKey(door1)"

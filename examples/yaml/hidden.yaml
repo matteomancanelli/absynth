@@ -1,0 +1,23 @@
+# A theory in which an action's effect on a kept fluent depends on a hidden
+# low-level fluent: act(x) makes Flag(x) true exactly when Hidden(x) holds.
+# It is the base of nonmarkov_chain.yaml, which tries to summarize Hidden and
+# Other by a single HL fluent and then drop Hidden.
+#
+#   absynth show examples/yaml/hidden.yaml
+
+theory: hidden
+sorts: [Object]
+
+actions:
+  - { name: act, params: [x] }
+
+fluents:
+  - { name: Hidden, params: [x] }
+  - { name: Other,  params: [x] }
+  - { name: Flag,   params: [x] }
+
+preconditions:
+  act: "true"
+
+effects:
+  - { action: act, fluent: "Flag(x)", condition: "Hidden(x)" }

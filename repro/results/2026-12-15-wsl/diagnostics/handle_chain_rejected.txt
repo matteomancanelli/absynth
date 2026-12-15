@@ -1,0 +1,19 @@
+[base] D_handle: actions=['openHandle', 'openLatch'] fluents=['Broken', 'HandleUsed', 'Open'] functional_fluents=[]
+  validate: OK
+
+[step 1] ndpabs
+  determinized open(x) -> open(x, z1)
+    resolution params: z1
+    program: if z1 = 0 then openLatch(x) else openHandle(x) endif
+  -> D_handle_det: introduced ['open'] (determinized), dropped ['openLatch', 'openHandle']
+  validate: OK
+
+[step 2] suppress_params
+  parameter independence: NO
+  ParamDependenceError: the effect on HandleUsed (+) depends on the resolution parameters
+  countermodel (two parameter bindings with different effects):
+    [x!free = Object!val!0,
+     z1!free = 1,
+     z1_1!free = 0,
+     HandleUsed = [else -> False],
+     Broken = [else -> False]]

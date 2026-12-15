@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+
+# packaging / build artifacts
+*.egg-info/
+build/
+dist/
+
+# test / tooling caches
+.pytest_cache/
+
+# local assistant notes (kept out of the public repository)
+CLAUDE.md
+
+# virtual environments
+.venv/
+
+# generated benchmark outputs
+bench/scaling_results.csv
+bench/scaling.svg
+
+# preliminary results, not for publication
+repro/results/*-wsl-preliminary/

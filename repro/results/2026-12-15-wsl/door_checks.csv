@@ -1,0 +1,57 @@
+case,simplify,initial,check,expected,hl,passed,ll_cross_check
+Sequential door,False,"HasKey, Unlocked, Open",executable,True,True,True,True
+Sequential door,False,"HasKey, Unlocked, Open",HasKey after enter,True,True,True,True
+Sequential door,False,"HasKey, Unlocked, Open",Unlocked after enter,True,True,True,True
+Sequential door,False,"HasKey, Unlocked, Open",Accessible after enter,True,True,True,True
+Sequential door,False,"HasKey, Unlocked, ~Open",executable,True,True,True,True
+Sequential door,False,"HasKey, Unlocked, ~Open",HasKey after enter,True,True,True,True
+Sequential door,False,"HasKey, Unlocked, ~Open",Unlocked after enter,True,True,True,True
+Sequential door,False,"HasKey, Unlocked, ~Open",Accessible after enter,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, Open",executable,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, Open",HasKey after enter,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, Open",Unlocked after enter,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, Open",Accessible after enter,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, ~Open",executable,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, ~Open",HasKey after enter,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, ~Open",Unlocked after enter,True,True,True,True
+Sequential door,False,"HasKey, ~Unlocked, ~Open",Accessible after enter,True,True,True,True
+Sequential door,False,"~HasKey, Unlocked, Open",executable,False,False,True,False
+Sequential door,False,"~HasKey, Unlocked, ~Open",executable,False,False,True,False
+Sequential door,False,"~HasKey, ~Unlocked, Open",executable,False,False,True,False
+Sequential door,False,"~HasKey, ~Unlocked, ~Open",executable,False,False,True,False
+Alternative door,False,"Broken, Open",executable,False,False,True,False
+Alternative door,False,"Broken, ~Open",executable,False,False,True,False
+Alternative door,False,"~Broken, Open",executable,True,True,True,True
+Alternative door,False,"~Broken, Open",Broken after open,False,False,True,False
+Alternative door,False,"~Broken, Open",Open after open,True,True,True,True
+Alternative door,False,"~Broken, ~Open",executable,True,True,True,True
+Alternative door,False,"~Broken, ~Open",Broken after open,False,False,True,False
+Alternative door,False,"~Broken, ~Open",Open after open,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, Open",executable,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, Open",HasKey after enter,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, Open",Unlocked after enter,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, Open",Accessible after enter,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, ~Open",executable,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, ~Open",HasKey after enter,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, ~Open",Unlocked after enter,True,True,True,True
+Sequential door,True,"HasKey, Unlocked, ~Open",Accessible after enter,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, Open",executable,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, Open",HasKey after enter,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, Open",Unlocked after enter,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, Open",Accessible after enter,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, ~Open",executable,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, ~Open",HasKey after enter,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, ~Open",Unlocked after enter,True,True,True,True
+Sequential door,True,"HasKey, ~Unlocked, ~Open",Accessible after enter,True,True,True,True
+Sequential door,True,"~HasKey, Unlocked, Open",executable,False,False,True,False
+Sequential door,True,"~HasKey, Unlocked, ~Open",executable,False,False,True,False
+Sequential door,True,"~HasKey, ~Unlocked, Open",executable,False,False,True,False
+Sequential door,True,"~HasKey, ~Unlocked, ~Open",executable,False,False,True,False
+Alternative door,True,"Broken, Open",executable,False,False,True,False
+Alternative door,True,"Broken, ~Open",executable,False,False,True,False
+Alternative door,True,"~Broken, Open",executable,True,True,True,True
+Alternative door,True,"~Broken, Open",Broken after open,False,False,True,False
+Alternative door,True,"~Broken, Open",Open after open,True,True,True,True
+Alternative door,True,"~Broken, ~Open",executable,True,True,True,True
+Alternative door,True,"~Broken, ~Open",Broken after open,False,False,True,False
+Alternative door,True,"~Broken, ~Open",Open after open,True,True,True,True

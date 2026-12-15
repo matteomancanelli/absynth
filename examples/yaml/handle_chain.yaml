@@ -1,0 +1,27 @@
+# The revision of handle_chain_rejected.yaml: remove HandleUsed by state
+# abstraction first, then the choice of opening method can be suppressed.
+#
+#   1. ndpabs:          open(x) = openLatch(x) | openHandle(x)
+#   2. drop_ll_fluents: drop HandleUsed (no HL fluent summarizes it)
+#   3. suppress_params: succeeds; both methods now have the same effects
+#
+#   absynth run examples/yaml/handle_chain.yaml
+
+theory: handle.yaml
+
+steps:
+  - op: ndpabs
+    name: D_handle_det
+    mapping:
+      actions:
+        "open(x)": "openLatch(x) | openHandle(x)"
+    new_actions: [open]
+    dropped_actions: [openLatch, openHandle]
+
+  - op: drop_ll_fluents
+    name: D_handle_det_h
+    dropped_fluents: [HandleUsed]
+
+  - op: suppress_params
+    name: D_handle_hl
+    action: open

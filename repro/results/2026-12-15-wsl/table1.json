@@ -1,0 +1,319 @@
+{
+  "runs": 5,
+  "rows": [
+    {
+      "chain": "Sequential door",
+      "file": "door_chain.yaml",
+      "simplify": false,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "steps": 3,
+      "steps_valid": 3,
+      "time_median_s": 0.0189,
+      "checks": 5,
+      "nodes": 64,
+      "encodes": 14,
+      "qe": 0,
+      "paper_time_s": 0.019,
+      "paper_checks": 5,
+      "paper_nodes": 64,
+      "times_s": [
+        0.018916913999419194,
+        0.02077047499915352,
+        0.019430795997323003,
+        0.018388805001450237,
+        0.01807113699760521
+      ],
+      "nodes_breakdown": {
+        "initial": 3,
+        "state_constraints": 0,
+        "preconditions": 8,
+        "effects": 30,
+        "ssas": 53,
+        "total": 64
+      },
+      "step_reports": [
+        {
+          "op": "dpabs",
+          "name": "door_h1",
+          "valid": true
+        },
+        {
+          "op": "add_hl_fluents",
+          "name": "door_h2",
+          "valid": true
+        },
+        {
+          "op": "drop_ll_fluents",
+          "name": "door_h3",
+          "valid": true
+        }
+      ],
+      "final": {
+        "name": "door_h3",
+        "actions": 1,
+        "fluents": 3
+      }
+    },
+    {
+      "chain": "Sequential door",
+      "file": "door_chain.yaml",
+      "simplify": true,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "steps": 3,
+      "steps_valid": 3,
+      "time_median_s": 0.2379,
+      "checks": 170,
+      "nodes": 56,
+      "encodes": 457,
+      "qe": 0,
+      "paper_time_s": 0.238,
+      "paper_checks": 170,
+      "paper_nodes": 56,
+      "times_s": [
+        0.2523850309953559,
+        0.23439752600097563,
+        0.30635042100038845,
+        0.23129369700473035,
+        0.23786080999707337
+      ],
+      "nodes_breakdown": {
+        "initial": 3,
+        "state_constraints": 0,
+        "preconditions": 8,
+        "effects": 30,
+        "ssas": 45,
+        "total": 56
+      },
+      "step_reports": [
+        {
+          "op": "dpabs",
+          "name": "door_h1",
+          "valid": true
+        },
+        {
+          "op": "add_hl_fluents",
+          "name": "door_h2",
+          "valid": true
+        },
+        {
+          "op": "drop_ll_fluents",
+          "name": "door_h3",
+          "valid": true
+        }
+      ],
+      "final": {
+        "name": "door_h3",
+        "actions": 1,
+        "fluents": 3
+      }
+    },
+    {
+      "chain": "Alternative door",
+      "file": "nondet_chain.yaml",
+      "simplify": false,
+      "input_actions": 2,
+      "input_fluents": 2,
+      "steps": 2,
+      "steps_valid": 2,
+      "time_median_s": 0.0121,
+      "checks": 2,
+      "nodes": 82,
+      "encodes": 2,
+      "qe": 0,
+      "paper_time_s": 0.012,
+      "paper_checks": 2,
+      "paper_nodes": 82,
+      "times_s": [
+        0.012562665993755218,
+        0.011544984998181462,
+        0.012064040995028336,
+        0.012536536996776704,
+        0.011951530002988875
+      ],
+      "nodes_breakdown": {
+        "initial": 8,
+        "state_constraints": 0,
+        "preconditions": 25,
+        "effects": 32,
+        "ssas": 49,
+        "total": 82
+      },
+      "step_reports": [
+        {
+          "op": "ndpabs",
+          "name": "D_open_det",
+          "valid": true
+        },
+        {
+          "op": "suppress_params",
+          "name": "D_open_hl",
+          "valid": true
+        }
+      ],
+      "final": {
+        "name": "D_open_hl",
+        "actions": 1,
+        "fluents": 2
+      }
+    },
+    {
+      "chain": "Alternative door",
+      "file": "nondet_chain.yaml",
+      "simplify": true,
+      "input_actions": 2,
+      "input_fluents": 2,
+      "steps": 2,
+      "steps_valid": 2,
+      "time_median_s": 0.0797,
+      "checks": 94,
+      "nodes": 45,
+      "encodes": 207,
+      "qe": 1,
+      "paper_time_s": 0.08,
+      "paper_checks": 94,
+      "paper_nodes": 45,
+      "times_s": [
+        0.07973962999676587,
+        0.0832812790031312,
+        0.07642188600584632,
+        0.08117202400171664,
+        0.07531576399924234
+      ],
+      "nodes_breakdown": {
+        "initial": 8,
+        "state_constraints": 0,
+        "preconditions": 9,
+        "effects": 16,
+        "ssas": 28,
+        "total": 45
+      },
+      "step_reports": [
+        {
+          "op": "ndpabs",
+          "name": "D_open_det",
+          "valid": true
+        },
+        {
+          "op": "suppress_params",
+          "name": "D_open_hl",
+          "valid": true
+        }
+      ],
+      "final": {
+        "name": "D_open_hl",
+        "actions": 1,
+        "fluents": 2
+      }
+    },
+    {
+      "chain": "Travel",
+      "file": "travel_chain.yaml",
+      "simplify": false,
+      "input_actions": 4,
+      "input_fluents": 14,
+      "steps": 3,
+      "steps_valid": 3,
+      "time_median_s": 0.0647,
+      "checks": 3,
+      "nodes": 486,
+      "encodes": 15,
+      "qe": 0,
+      "paper_time_s": 0.065,
+      "paper_checks": 3,
+      "paper_nodes": 486,
+      "times_s": [
+        0.06973702699906426,
+        0.06062158699933207,
+        0.05936091699550161,
+        0.06470953800453572,
+        0.06972173699614359
+      ],
+      "nodes_breakdown": {
+        "initial": 0,
+        "state_constraints": 9,
+        "preconditions": 66,
+        "effects": 228,
+        "ssas": 411,
+        "total": 486
+      },
+      "step_reports": [
+        {
+          "op": "dpabs",
+          "name": "D_ta02",
+          "valid": true
+        },
+        {
+          "op": "add_hl_fluents",
+          "name": "D_ta02+",
+          "valid": true
+        },
+        {
+          "op": "drop_ll_fluents",
+          "name": "D_ta03",
+          "valid": true
+        }
+      ],
+      "final": {
+        "name": "D_ta03",
+        "actions": 2,
+        "fluents": 13
+      }
+    },
+    {
+      "chain": "Travel",
+      "file": "travel_chain.yaml",
+      "simplify": true,
+      "input_actions": 4,
+      "input_fluents": 14,
+      "steps": 3,
+      "steps_valid": 3,
+      "time_median_s": 1.9815,
+      "checks": 927,
+      "nodes": 372,
+      "encodes": 5825,
+      "qe": 4,
+      "paper_time_s": 1.982,
+      "paper_checks": 927,
+      "paper_nodes": 372,
+      "times_s": [
+        2.3809478340044734,
+        1.981462144998659,
+        1.9830176969990134,
+        1.9795878500008257,
+        1.9720058109960519
+      ],
+      "nodes_breakdown": {
+        "initial": 0,
+        "state_constraints": 9,
+        "preconditions": 50,
+        "effects": 169,
+        "ssas": 313,
+        "total": 372
+      },
+      "step_reports": [
+        {
+          "op": "dpabs",
+          "name": "D_ta02",
+          "valid": true
+        },
+        {
+          "op": "add_hl_fluents",
+          "name": "D_ta02+",
+          "valid": true
+        },
+        {
+          "op": "drop_ll_fluents",
+          "name": "D_ta03",
+          "valid": true
+        }
+      ],
+      "final": {
+        "name": "D_ta03",
+        "actions": 2,
+        "fluents": 13
+      }
+    }
+  ]
+}

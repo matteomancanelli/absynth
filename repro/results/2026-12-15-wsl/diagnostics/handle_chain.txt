@@ -1,0 +1,21 @@
+[base] D_handle: actions=['openHandle', 'openLatch'] fluents=['Broken', 'HandleUsed', 'Open'] functional_fluents=[]
+  validate: OK
+
+[step 1] ndpabs
+  determinized open(x) -> open(x, z1)
+    resolution params: z1
+    program: if z1 = 0 then openLatch(x) else openHandle(x) endif
+  -> D_handle_det: introduced ['open'] (determinized), dropped ['openLatch', 'openHandle']
+  validate: OK
+
+[step 2] drop_ll_fluents
+  Markovian (one-step check): yes
+  -> D_handle_det_h: dropped LL fluents ['HandleUsed']
+  validate: OK
+
+[step 3] suppress_params
+  parameter independence: yes
+  -> D_handle_hl: suppressed resolution params [z1] of open
+  validate: OK
+
+[final] D_handle_hl: actions=['open'] fluents=['Broken', 'Open'] functional_fluents=[]

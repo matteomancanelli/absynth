@@ -1,0 +1,25 @@
+[base] hidden: actions=['act'] fluents=['Flag', 'Hidden', 'Other'] functional_fluents=[]
+  validate: OK
+
+[step 1] add_hl_fluents
+  -> hidden+: added HL fluents ['Summary']
+  validate: OK
+
+[step 2] drop_ll_fluents
+  Markovian (one-step check): NO
+  DropFluentError: One-step Markovianity check failed: there are two LL states, consistent with the state constraints and mapping axioms, that agree on all HL fluents but diverge under some action, so dropping ['Hidden'] may not be sound (the check does not establish that the two states are reachable).
+  countermodel (two LL states agreeing on every HL fluent, not necessarily reachable):
+    [x1!free = Object!val!0,
+     u1_1!free = Object!val!0,
+     Hidden = [else -> True],
+     Other$prime = [else -> True],
+     Flag = [Object!val!0 -> False, else -> Flag$prime(Var(0))],
+     Other = [else -> True],
+     Summary = [Object!val!0 -> True,
+                else -> Or(Hidden(Var(0)), Other(Var(0)))],
+     Summary$prime = [Object!val!0 -> True,
+                      else ->
+                      Or(Hidden$prime(Var(0)),
+                         Other$prime(Var(0)))],
+     Flag$prime = [else -> False],
+     Hidden$prime = [else -> False]]

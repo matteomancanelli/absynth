@@ -1,0 +1,41 @@
+# The accommodation abstraction chain of AAAI 2027 (appendix), end to end:
+#
+#   D^{ta01}  --DPabs(bookHotelRoom)-->            D^{ta02}
+#             --AddHLfluents(BookedHotelRoom)-->   D^{ta02+}
+#             --DropLLfluents(Selected,Paid)-->    D^{ta03}
+#
+# bookHotelRoom's mapping applies the reward only when the customer has a reward
+# plan; DPabs synthesizes its (functional) reward effect, AddHLfluents introduces
+# the summary fluent BookedHotelRoom, and DropLLfluents removes the now-redundant
+# SelectedHotelRoom / PaidHotelRoom (passes the Markovianity check;
+# rewardPointsBalance is kept).
+#
+#   absynth run examples/yaml/travel_chain.yaml
+
+theory: travel.yaml
+
+steps:
+  - op: dpabs
+    name: D_ta02
+    mapping:
+      actions:
+        "bookHotelRoom(c,r,h)": >
+          selectHotelRoom(c,r,h);
+          if HasRewardPlan(c,h) then applyHotelReward(c,r,h) endif;
+          payHotelRoom(c,r,h)
+    new_actions: [bookHotelRoom]
+    dropped_actions: [selectHotelRoom, payHotelRoom, applyHotelReward]
+
+  - op: add_hl_fluents
+    name: D_ta02+
+    mapping:
+      fluents:
+        "BookedHotelRoom(c,r,h)": "SelectedHotelRoom(c,r,h) & PaidHotelRoom(c,r,h)"
+    new_fluents: [BookedHotelRoom]
+
+  - op: drop_ll_fluents
+    name: D_ta03
+    mapping:
+      fluents:
+        "BookedHotelRoom(c,r,h)": "SelectedHotelRoom(c,r,h) & PaidHotelRoom(c,r,h)"
+    dropped_fluents: [SelectedHotelRoom, PaidHotelRoom]

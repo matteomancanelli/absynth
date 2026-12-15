@@ -1,0 +1,41 @@
+[base] D_ta01: actions=['applyHotelReward', 'bookAirBnbRoom', 'payHotelRoom', 'selectHotelRoom'] fluents=['AirBnb', 'AirBnbRoom', 'AppliedHotelReward', 'AvailableAirBnbRoom', 'AvailableHotelRoom', 'BookedAirBnbRoom', 'Customer', 'HasRewardPlan', 'Hotel', 'HotelRoom', 'PaidHotelRoom', 'PayMethodAvail', 'SelectedHotelRoom'] functional_fluents=['rewardPointsBalance']
+  validate: OK
+
+[step 1] dpabs
+  -> D_ta02: introduced ['bookHotelRoom'], dropped ['selectHotelRoom', 'payHotelRoom', 'applyHotelReward']
+  validate: OK
+
+[step 2] add_hl_fluents
+  -> D_ta02+: added HL fluents ['BookedHotelRoom']
+  validate: OK
+
+[step 3] drop_ll_fluents
+  Markovian (one-step check): yes
+  -> D_ta03: dropped LL fluents ['SelectedHotelRoom', 'PaidHotelRoom']
+  validate: OK
+
+[step 4] ndpabs
+  determinized bookAccommodation(c, ac) -> bookAccommodation(c, ac, y1, y2, z1)
+    resolution params: y1, y2, z1
+    program: if z1 = 0 then Hotel(ac)? ; bookHotelRoom(c, y1, ac) else AirBnb(ac)? ; bookAirBnbRoom(c, y2, ac) endif
+  -> D_ta05: introduced ['bookAccommodation'] (determinized), dropped ['bookHotelRoom', 'bookAirBnbRoom']
+  validate: OK
+
+[step 5] suppress_params
+  parameter independence: NO
+  ParamDependenceError: the effect on AvailableAirBnbRoom (-) depends on the resolution parameters
+  countermodel (two parameter bindings with different effects):
+    [y2!free = Object!val!2,
+     c!free = Object!val!0,
+     h!free = Object!val!1,
+     r!free = Object!val!2,
+     z1!free = 1,
+     ac!free = Object!val!1,
+     y2_1!free = Object!val!3,
+     z1_1!free = 0,
+     PayMethodAvail = [else -> True],
+     Customer = [else -> True],
+     AirBnb = [else -> True],
+     AvailableAirBnbRoom = [else -> True],
+     AirBnbRoom = [else -> True],
+     rewardPointsBalance = [else -> 0]]

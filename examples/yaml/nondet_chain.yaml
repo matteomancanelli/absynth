@@ -1,0 +1,26 @@
+# Abstracting a nondeterministic mapped program (AAAI 2027): Determinize + DPabs, then
+# SuppressParams. The HL action `open(x)` is mapped to a nondeterministic choice
+# between two indistinguishable LL openings.
+#
+#   absynth run examples/yaml/nondet_chain.yaml
+#
+# Step 1 (ndpabs) determinizes  openLatch(x) | openHandle(x)  into
+#   if z1 = 0 then openLatch(x) else openHandle(x) endif
+# introducing the resolution parameter z1, and runs DPabs to get open(x, z1).
+# Step 2 (suppress_params) checks that the effect on Open does not depend on z1
+# (PIndep, Thm 9) and suppresses it, giving a clean deterministic open(x).
+
+theory: nondet.yaml
+
+steps:
+  - op: ndpabs
+    name: D_open_det
+    mapping:
+      actions:
+        "open(x)": "openLatch(x) | openHandle(x)"
+    new_actions: [open]
+    dropped_actions: [openLatch, openHandle]
+
+  - op: suppress_params
+    name: D_open_hl
+    action: open

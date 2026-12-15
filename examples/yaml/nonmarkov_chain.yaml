@@ -1,0 +1,30 @@
+# A deliberately flawed proposal, rejected with a countermodel: the dropped
+# fluent Hidden is needed to predict an effect (AAAI 2027, section
+# "Implementation").
+#
+#   1. AddHLfluents:  Summary(x) = Hidden(x) | Other(x)
+#   2. DropLLfluents: drop Hidden
+#
+# Summary does not say which of Hidden and Other holds, but act(x) makes Flag(x)
+# true only when Hidden(x) does. The one-step Markovianity check fails and
+# `absynth run` exits with status 1, printing two low-level states that agree on
+# every HL fluent but disagree on Flag after act.
+#
+#   absynth run examples/yaml/nonmarkov_chain.yaml
+
+theory: hidden.yaml
+
+steps:
+  - op: add_hl_fluents
+    name: hidden+
+    mapping:
+      fluents:
+        "Summary(x)": "Hidden(x) | Other(x)"
+    new_fluents: [Summary]
+
+  - op: drop_ll_fluents
+    name: hidden_h
+    mapping:
+      fluents:
+        "Summary(x)": "Hidden(x) | Other(x)"
+    dropped_fluents: [Hidden]

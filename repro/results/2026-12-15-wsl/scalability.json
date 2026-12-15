@@ -1,0 +1,267 @@
+{
+  "runs": 5,
+  "limit_s": 15.0,
+  "block": "if Unlocked(x) then push(x) else unlock(x) endif",
+  "rows": [
+    {
+      "kind": "independent",
+      "size": 32,
+      "times_s": [
+        0.7880873440008145,
+        0.7171076679951511,
+        0.7204782199987676,
+        0.7163054370030295,
+        0.7092755299963756
+      ],
+      "time_median_s": 0.7171,
+      "runs_over_limit": 0,
+      "input_actions": 64,
+      "input_fluents": 96,
+      "checks": 67,
+      "nodes": 2048,
+      "steps_valid": 3,
+      "steps": 3
+    },
+    {
+      "kind": "independent",
+      "size": 64,
+      "times_s": [
+        2.500992358000076,
+        2.4963704659967334,
+        2.569973232995835,
+        2.57881673600059,
+        2.5022043979988666
+      ],
+      "time_median_s": 2.5022,
+      "runs_over_limit": 0,
+      "input_actions": 128,
+      "input_fluents": 192,
+      "checks": 131,
+      "nodes": 4096,
+      "steps_valid": 3,
+      "steps": 3
+    },
+    {
+      "kind": "interdependent",
+      "size": 32,
+      "times_s": [
+        1.0954868330009049,
+        1.1446487989960588,
+        1.1071223260005354,
+        1.214474706997862,
+        1.1053917360040941
+      ],
+      "time_median_s": 1.1071,
+      "runs_over_limit": 0,
+      "input_actions": 64,
+      "input_fluents": 96,
+      "checks": 129,
+      "nodes": 2358,
+      "steps_valid": 3,
+      "steps": 3
+    },
+    {
+      "kind": "blocks",
+      "size": 1,
+      "times_s": [
+        0.0009143429997493513,
+        0.0010723759987740777,
+        0.0009133679996011779,
+        0.0009423739975318313,
+        0.000965979001193773
+      ],
+      "time_median_s": 0.0009,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 97,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 2,
+      "times_s": [
+        0.0018931490048998967,
+        0.002058705002127681,
+        0.0019529060009517707,
+        0.0021232069993857294,
+        0.0022114730018074624
+      ],
+      "time_median_s": 0.0021,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 3,
+      "times_s": [
+        0.004983843995432835,
+        0.004977815995516721,
+        0.005117221997352317,
+        0.004705193001427688,
+        0.006750508997356519
+      ],
+      "time_median_s": 0.005,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 4,
+      "times_s": [
+        0.013964990997919813,
+        0.014698411992867477,
+        0.014874947999487631,
+        0.012851519997639116,
+        0.014480372003163211
+      ],
+      "time_median_s": 0.0145,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 5,
+      "times_s": [
+        0.03753160499763908,
+        0.03545450199453626,
+        0.03922554600285366,
+        0.03986092799459584,
+        0.038434286005212925
+      ],
+      "time_median_s": 0.0384,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 6,
+      "times_s": [
+        0.09543860800476978,
+        0.09524948400212452,
+        0.10177662700152723,
+        0.09952521699597128,
+        0.097608987998683
+      ],
+      "time_median_s": 0.0976,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 7,
+      "times_s": [
+        0.25430335499549983,
+        0.25225291500100866,
+        0.23689069700049004,
+        0.2453103759980877,
+        0.2488196810008958
+      ],
+      "time_median_s": 0.2488,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 8,
+      "times_s": [
+        0.6469100009999238,
+        0.629251819998899,
+        0.6456625940045342,
+        0.635120901002665,
+        0.6653249239971046
+      ],
+      "time_median_s": 0.6457,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 9,
+      "times_s": [
+        1.9048463039944181,
+        1.870026417003828,
+        1.9141820630029542,
+        1.9161145309990388,
+        1.985459391005861
+      ],
+      "time_median_s": 1.9142,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 10,
+      "times_s": [
+        5.8156880759997875,
+        5.93450996199681,
+        5.854368911997881,
+        6.091823177004699,
+        6.002135109003575
+      ],
+      "time_median_s": 5.9345,
+      "runs_over_limit": 0,
+      "input_actions": 2,
+      "input_fluents": 3,
+      "checks": 0,
+      "nodes": 106,
+      "steps_valid": 1,
+      "steps": 1
+    },
+    {
+      "kind": "blocks",
+      "size": 11,
+      "times_s": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "time_median_s": null,
+      "runs_over_limit": 5
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "summary": {
+    "checks": 56,
+    "passed": 56,
+    "ll_cross_check_agrees": 56
+  },
+  "checks": [
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "~HasKey, Unlocked, Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "~HasKey, Unlocked, ~Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "~HasKey, ~Unlocked, Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Sequential door",
+      "simplify": false,
+      "initial": "~HasKey, ~Unlocked, ~Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "Broken, Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "Broken, ~Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "~Broken, Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "~Broken, Open",
+      "check": "Broken after open",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "~Broken, Open",
+      "check": "Open after open",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "~Broken, ~Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "~Broken, ~Open",
+      "check": "Broken after open",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": false,
+      "initial": "~Broken, ~Open",
+      "check": "Open after open",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, Unlocked, ~Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "HasKey after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "Unlocked after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "HasKey, ~Unlocked, ~Open",
+      "check": "Accessible after enter",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "~HasKey, Unlocked, Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "~HasKey, Unlocked, ~Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "~HasKey, ~Unlocked, Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Sequential door",
+      "simplify": true,
+      "initial": "~HasKey, ~Unlocked, ~Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "Broken, Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "Broken, ~Open",
+      "check": "executable",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "~Broken, Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "~Broken, Open",
+      "check": "Broken after open",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "~Broken, Open",
+      "check": "Open after open",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "~Broken, ~Open",
+      "check": "executable",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "~Broken, ~Open",
+      "check": "Broken after open",
+      "expected": false,
+      "hl": false,
+      "passed": true,
+      "ll_cross_check": false
+    },
+    {
+      "case": "Alternative door",
+      "simplify": true,
+      "initial": "~Broken, ~Open",
+      "check": "Open after open",
+      "expected": true,
+      "hl": true,
+      "passed": true,
+      "ll_cross_check": true
+    }
+  ]
+}

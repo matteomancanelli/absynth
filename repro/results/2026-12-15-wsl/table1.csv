@@ -1,0 +1,7 @@
+chain,file,simplify,input_actions,input_fluents,steps,steps_valid,time_median_s,checks,nodes,encodes,qe,paper_time_s,paper_checks,paper_nodes
+Sequential door,door_chain.yaml,False,2,3,3,3,0.0189,5,64,14,0,0.019,5,64
+Sequential door,door_chain.yaml,True,2,3,3,3,0.2379,170,56,457,0,0.238,170,56
+Alternative door,nondet_chain.yaml,False,2,2,2,2,0.0121,2,82,2,0,0.012,2,82
+Alternative door,nondet_chain.yaml,True,2,2,2,2,0.0797,94,45,207,1,0.08,94,45
+Travel,travel_chain.yaml,False,4,14,3,3,0.0647,3,486,15,0,0.065,3,486
+Travel,travel_chain.yaml,True,4,14,3,3,1.9815,927,372,5825,4,1.982,927,372

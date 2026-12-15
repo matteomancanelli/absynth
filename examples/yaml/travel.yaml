@@ -1,0 +1,58 @@
+# The LL theory D^{ta01} of the accommodation example (AAAI 2027, appendix), with the
+# functional fluent rewardPointsBalance(c,h) that applyHotelReward increases by
+# 100. Formulas are situation-suppressed; the loader restores s / S0 and derives
+# the (predicate and functional) successor state axioms.
+#
+#   absynth show examples/yaml/travel.yaml
+
+theory: D_ta01
+sorts: [Object]
+
+actions:
+  - { name: selectHotelRoom,  params: [c, r, h] }
+  - { name: payHotelRoom,     params: [c, r, h] }
+  - { name: applyHotelReward, params: [c, r, h] }
+  - { name: bookAirBnbRoom,   params: [c, r, h] }
+
+fluents:
+  - { name: AvailableHotelRoom,  params: [r, h] }
+  - { name: AvailableAirBnbRoom, params: [r, h] }
+  - { name: Hotel,               params: [h] }
+  - { name: AirBnb,              params: [h] }
+  - { name: HotelRoom,           params: [r] }
+  - { name: AirBnbRoom,          params: [r] }
+  - { name: Customer,            params: [c] }
+  - { name: HasRewardPlan,       params: [c, h] }
+  - { name: PayMethodAvail,      params: [c, h] }
+  - { name: SelectedHotelRoom,   params: [c, r, h] }
+  - { name: PaidHotelRoom,       params: [c, r, h] }
+  - { name: AppliedHotelReward,  params: [c, r, h] }
+  - { name: BookedAirBnbRoom,    params: [c, r, h] }
+
+functional_fluents:
+  - { name: rewardPointsBalance, params: [c, h], result: Number }
+
+preconditions:
+  selectHotelRoom:  "AvailableHotelRoom(r,h) & Hotel(h) & HotelRoom(r) & Customer(c)"
+  payHotelRoom:     "SelectedHotelRoom(c,r,h) & PayMethodAvail(c,h) & Hotel(h) & HotelRoom(r) & Customer(c)"
+  applyHotelReward: "SelectedHotelRoom(c,r,h) & HasRewardPlan(c,h) & HotelRoom(r) & Customer(c)"
+  bookAirBnbRoom:   "AvailableAirBnbRoom(r,h) & PayMethodAvail(c,h) & Customer(c) & AirBnb(h) & AirBnbRoom(r)"
+
+effects:
+  - { action: selectHotelRoom,  fluent: "SelectedHotelRoom(c,r,h)" }
+  - { action: payHotelRoom,     fluent: "AvailableHotelRoom(r,h)", sign: "-" }
+  - { action: payHotelRoom,     fluent: "PaidHotelRoom(c,r,h)" }
+  - { action: applyHotelReward, fluent: "AppliedHotelReward(c,r,h)" }
+  - { action: bookAirBnbRoom,   fluent: "AvailableAirBnbRoom(r,h)", sign: "-" }
+  - { action: bookAirBnbRoom,   fluent: "BookedAirBnbRoom(c,r,h)" }
+
+functional_effects:
+  # applyHotelReward adds 100 reward points (monotone update).
+  - action: applyHotelReward
+    fluent: "rewardPointsBalance(c,h)"
+    vars: [p:Number]
+    condition: "rewardPointsBalance(c,h) = p"
+    value: "p + 100"
+
+state_constraints:
+  - "forall c,h. rewardPointsBalance(c,h) >= 0"

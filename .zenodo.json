@@ -1,0 +1,20 @@
+{
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Mancanelli, Matteo",
+      "orcid": "0009-0004-9547-7115"
+    }
+  ],
+  "title": "absynth: synthesis of abstractions of basic action theories",
+  "description": "The implementation of the method of the AAAI 2027 paper <i>Incremental Generation of Action Theory Abstractions</i> (B. Banihashemi, Y. Lespérance, Y. Liu, M. Mancanelli): an abstract basic action theory is built from a concrete one step by step, each step synthesized by regression and validated with the SMT solver Z3, with a countermodel when it cannot be sound. Includes the scripts that reproduce the evaluation of the paper. Requires SitKit.",
+  "keywords": [
+    "situation calculus",
+    "basic action theories",
+    "abstraction",
+    "Golog",
+    "regression",
+    "SMT"
+  ]
+}

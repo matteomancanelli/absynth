@@ -1,0 +1,36 @@
+# A minimal example for abstracting a *nondeterministic* mapped program (AAAI 2027).
+#
+# Two low-level ways to open a door -- openLatch and openHandle -- have the same
+# effect (Open becomes true) and the same precondition (the door is not Broken).
+# A high-level action `open(x)` is mapped to the nondeterministic choice
+# `openLatch(x) | openHandle(x)`. Because the two branches are indistinguishable
+# at the HL (same effect on Open), determinizing and then suppressing the
+# resolution parameter yields a clean deterministic HL action.
+#
+#   absynth run examples/yaml/nondet_chain.yaml
+
+theory: D_open
+sorts: [Object]
+
+constants:
+  - { name: door1, sort: Object }
+
+actions:
+  - { name: openLatch,  params: [x] }
+  - { name: openHandle, params: [x] }
+
+fluents:
+  - { name: Open,   params: [x] }
+  - { name: Broken, params: [x] }
+
+preconditions:
+  openLatch:  "~Broken(x)"
+  openHandle: "~Broken(x)"
+
+effects:
+  - { action: openLatch,  fluent: "Open(x)" }
+  - { action: openHandle, fluent: "Open(x)" }
+
+initial:
+  - "~Open(door1)"
+  - "~Broken(door1)"

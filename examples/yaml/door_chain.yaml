@@ -1,0 +1,32 @@
+# A full abstraction chain over the door BAT:
+#   1. DPabs:        introduce enter(x) = unlock(x); push(x), dropping unlock/push
+#   2. AddHLfluents: add Accessible(x) = Open(x)
+#   3. DropLLfluents: drop the now-summarized Open (passes the Markovianity check)
+#
+#   absynth run examples/yaml/door_chain.yaml
+
+theory: door.yaml
+
+steps:
+  - op: dpabs
+    name: door_h1
+    mapping:
+      actions:
+        "enter(x)": "unlock(x); push(x)"
+    new_actions: [enter]
+    dropped_actions: [unlock, push]
+
+  - op: add_hl_fluents
+    name: door_h2
+    mapping:
+      fluents:
+        "Accessible(x)": "Open(x)"
+    new_fluents: [Accessible]
+
+  - op: drop_ll_fluents
+    name: door_h3
+    mapping:
+      fluents:
+        "Accessible(x)": "Open(x)"
+    dropped_fluents: [Open]
+    check_complete: true
